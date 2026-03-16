@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed — Smart Parking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="payment-body">
+    <header class="header glass">
+        <a href="/find-parking" class="back-link">← Find Parking</a>
+        <span class="logo">🚗 Smart Parking</span>
+    </header>
+
+    <main class="payment-main">
+        <div class="booking-confirmed-card glass">
+            <div class="confirmed-badge">✓</div>
+            <h1>Booking Confirmed!</h1>
+            <div class="booking-details">
+                <div class="booking-row">
+                    <span class="label">Slot</span>
+                    <strong>{{ booking.slot_label }}</strong>
+                </div>
+                <div class="booking-row">
+                    <span class="label">Parking Lot</span>
+                    <strong>{{ booking.name }}</strong>
+                </div>
+                <div class="booking-row">
+                    <span class="label">Address</span>
+                    <span>{{ booking.address }}{% if booking.city %}, {{ booking.city }}{% endif %}</span>
+                </div>
+                <div class="booking-row">
+                    <span class="label">Duration</span>
+                    <strong>{{ booking.hours }} hour(s)</strong>
+                </div>
+                <div class="booking-row total-row">
+                    <span class="label">Amount Paid</span>
+                    <strong class="amount">₹{{ booking.amount }}</strong>
+                </div>
+            </div>
+            <div class="booking-actions">
+                <a href="/dashboard" class="btn-dashboard">Go to Dashboard</a>
+                <a href="/find-parking" class="btn-find">Find More Parking</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

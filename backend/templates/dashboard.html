@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar glass">
+    <h2>🚗 Smart Parking</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/find-parking">Find Parking</a>
+    <a href="/countries">Countries</a>
+    <a href="/cities">Cities</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+    <h1>Welcome, {{ user }}</h1>
+
+    {% if bookings %}
+    <div class="my-bookings glass">
+        <h2>My Bookings</h2>
+        <div class="bookings-list">
+            {% for b in bookings %}
+            <div class="booking-card">
+                <span class="booking-slot">{{ b.slot_label }}</span>
+                <span class="booking-lot">{{ b.name }}</span>
+                <span class="booking-meta">{{ b.hours }} hrs · ₹{{ b.amount }} paid</span>
+                <a href="/parking-slots/{{ b.lot_id }}" class="booking-link">View →</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if lot %}
+    <div class="dashboard-lot-header glass">
+        <h2>{{ lot.name }}</h2>
+        <p class="lot-address-dash">{{ lot.address }}{% if lot.city %}, {{ lot.city }}{% endif %}</p>
+        <div class="lot-header-links">
+            <a href="/parking-slots/{{ lot.id }}" class="link-to-slots">View full details →</a>
+            <a href="/find-parking" class="link-change-lot">Change parking area</a>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="card glass">
+            <h3>Total Slots</h3>
+            <p id="total">{{ lot.total_spots }}</p>
+        </div>
+        <div class="card available glass">
+            <h3>Available</h3>
+            <p id="available">{{ lot.available }}</p>
+        </div>
+        <div class="card occupied glass">
+            <h3>Occupied</h3>
+            <p id="occupied">{{ lot.total_spots - lot.available }}</p>
+        </div>
+    </div>
+
+    <h2>Parking Slots</h2>
+    <div class="slots slots-readonly" id="slots-grid">
+        {% for s in slots %}
+        <div class="slot {{ s.status }}" data-id="{{ s.id }}">{{ s.slot_label }}</div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-lot-selected glass">
+        <h2>No parking area selected</h2>
+        <p>Select a parking area to view its slots and availability on your dashboard.</p>
+        <a href="/find-parking" class="btn-select-parking">Select Parking Area</a>
+    </div>
+    {% endif %}
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

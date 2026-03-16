@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — Smart Parking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+    <div class="register-card glass">
+        <h2>🚗 Smart Parking</h2>
+        <p class="subtitle">Create your account</p>
+
+        <form method="POST" class="register-form">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required autocomplete="username">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter email" required autocomplete="email">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required autocomplete="new-password">
+
+            <button type="submit" class="btn-register">Create Account</button>
+        </form>
+
+        <p class="register-footer">
+            Already have an account? <a href="/login">Log in</a>
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ lot.name }} — Smart Parking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="slots-body">
+    <header class="header glass">
+        <a href="/find-parking" class="back-link">← Back to Find Parking</a>
+        <a href="/login" class="profile-icon">👤</a>
+    </header>
+
+    <main class="slots-main">
+        <div class="lot-detail-header">
+            <h1>{{ lot.name }}</h1>
+            <p class="lot-address">{{ lot.address }}, {{ lot.city }}</p>
+            <div class="lot-meta">
+                <span>⭐ {{ lot.rating or 4.0 }}</span>
+                <span>🕐 {{ lot.hours or 'Hours vary' }}</span>
+                <span>💰 ₹{{ lot.price_per_hr }}/hr</span>
+                <span class="avail-badge">{{ lot.available }}/{{ lot.total_spots }} spots free</span>
+            </div>
+            <a href="#" id="btn-directions" class="btn-directions" target="_blank" rel="noopener">📍 Get Directions</a>
+        </div>
+
+        <h2>Select a Spot</h2>
+        <div id="slots-grid" class="slots-grid">
+            <p class="empty-state">Loading slots...</p>
+        </div>
+    </main>
+
+    <script>
+        window.LOT = {{ lot | tojson }};
+    </script>
+    <script src="/static/parking-slots.js"></script>
+</body>
+</html>

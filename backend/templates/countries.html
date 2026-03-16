@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countries — Smart Parking</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="cities-body">
+    <header class="header glass">
+        <a href="/find-parking" class="logo">🚗 Smart Parking</a>
+        <div class="header-actions">
+            <a href="/cities" class="header-link">Cities</a>
+            <a href="/login" class="profile-icon">👤</a>
+        </div>
+    </header>
+
+    <main class="cities-main">
+        <h1>Parking by Country</h1>
+        <p class="cities-sub">Browse parking lots across the world</p>
+
+        <div id="countries-grid" class="cities-grid">
+            <p class="empty-state">Loading countries...</p>
+        </div>
+    </main>
+
+    <script src="/static/countries.js"></script>
+</body>
+</html>

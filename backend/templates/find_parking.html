@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Parking — Smart Parking</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body class="find-parking-body">
+    <header class="header glass">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search parking near me..." value="{{ city }}" autocomplete="off">
+            <button type="button" id="btn-location" class="btn-location" title="Auto-detect location">📍 Enable Location</button>
+        </div>
+        <div class="header-actions">
+            <a href="/countries" class="header-link">Countries</a>
+            <a href="/cities" class="header-link">Cities</a>
+            <a href="/login" class="profile-icon" title="Login">👤</a>
+        </div>
+    </header>
+
+    <div class="filter-row">
+        <div class="filter-chips">
+            <button type="button" class="chip" data-filter="available">Available Now</button>
+            <button type="button" class="chip" data-filter="electric">⚡ Electric Charging</button>
+            <button type="button" class="chip" data-filter="cheapest">Cheapest</button>
+            <button type="button" class="chip" data-filter="covered">Covered</button>
+        </div>
+        <select id="sort-select" class="sort-select">
+            <option value="distance">Sort by distance</option>
+            <option value="price">Sort by price</option>
+            <option value="availability">Most available</option>
+            <option value="rating">Highest rated</option>
+        </select>
+    </div>
+
+    <div class="split-layout">
+        <div class="map-pane">
+            <div id="map"></div>
+        </div>
+        <div class="results-pane">
+            <div class="results-header">
+                <h2>Parking near you</h2>
+                <button type="button" id="btn-sync" class="btn-sync">🔄 Refresh</button>
+            </div>
+            <div id="results-list" class="results-list">
+                <p class="empty-state">Enter a location or enable location to find parking — like Google "parking near me"</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        window.INITIAL_CITY = {{ city | tojson }};
+        window.INITIAL_COUNTRY = {{ request.args.get('country', '') | tojson }};
+    </script>
+    <script src="/static/find-parking.js"></script>
+</body>
+</html>
